@@ -19,11 +19,14 @@ where:
 
 ### Simultaneous Dominance Over Topsøe's Classical Bounds
 
-Because $\frac{1}{2}\Delta \le H^2 \le \Delta$ and both weights $2\ln 2 - 1 > 0$ and $1 - \ln 2 > 0$ are positive, this single 3D envelope **simultaneously strictly dominates both** of Topsøe's classical lower bounds:
+Because $\frac{1}{2}\Delta \le H^2 \le \Delta$ and both weights $2\ln 2 - 1 > 0$ and $1 - \ln 2 > 0$ are positive, this single 3D envelope **simultaneously dominates both** of Topsøe's classical lower bounds (strictly on the interior, with equality at $P = Q$ and $P \perp Q$):
 
 $$\max\!\left(\frac{1}{2}\Delta(P, Q),\; (\ln 2)\,H^2(P, Q)\right) \;\le\; (2\ln 2 - 1)\,H^2(P, Q) + (1 - \ln 2)\,\Delta(P, Q) \;\le\; D_{\mathrm{JS}}(P, Q),$$
 
 matching the exact Fisher-information quadratic at $P = Q$ and attaining exact equality $\ln 2 = \ln 2$ at disjoint supports $P \perp Q$. Both dominance inequalities are formally proved alongside the main theorem.
+
+![Scalar Jensen-Shannon divergence, 3D lower envelope, and Topsøe bounds on r in [0, 1]](figures/js-envelope.svg)
+*Scalar form on $r \in [0, 1]$. The envelope touches the Jensen–Shannon curve at both ends, $r = 0$ ($P = Q$) and $r = 1$ (disjoint supports), and lies above both classical bounds $\Delta/2$ and $(\ln 2)H^2$.*
 
 ### Proof Idea
 
