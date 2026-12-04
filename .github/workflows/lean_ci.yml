@@ -1,0 +1,33 @@
+name: Lean 4 Proof & Axiom Audit
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+          build: false
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build JensenShannonEnvelope library
+        run: lake build JensenShannonEnvelope
+
+      - name: Run axiom audit (fail on sorryAx or custom axioms)
+        run: |
+          lake env lean Audit.lean | tee audit_output.txt
+          if grep -qE 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' audit_output.txt; then
+            echo "ERROR: Non-standard axiom or sorryAx detected!"
+            exit 1
+          fi

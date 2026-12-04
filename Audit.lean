@@ -1,0 +1,6 @@
+import JensenShannonEnvelope
+
+#print axioms JensenShannonEnvelope.js_ge_hellinger_add_triangular_scalar
+#print axioms JensenShannonEnvelope.js_ge_hellinger_add_triangular_finset
+#print axioms JensenShannonEnvelope.js_envelope_dominates_half_triangular
+#print axioms JensenShannonEnvelope.js_envelope_dominates_log2_hellinger

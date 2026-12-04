@@ -1,0 +1,10 @@
+name = "jensen_shannon_envelope"
+defaultTargets = ["JensenShannonEnvelope"]
+
+[[lean_lib]]
+name = "JensenShannonEnvelope"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
