@@ -12,17 +12,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install elan & Lean toolchain
+      - name: Build JensenShannonEnvelope with Lean 4 & Mathlib cache
         uses: leanprover/lean-action@v1
         with:
           auto-config: true
-          build: false
-
-      - name: Fetch Mathlib cache
-        run: lake exe cache get
-
-      - name: Build JensenShannonEnvelope library
-        run: lake build JensenShannonEnvelope
+          use-mathlib-cache: true
+          build: true
+          test: false
+          lint: false
 
       - name: Run axiom audit (fail on sorryAx or custom axioms)
         run: |
